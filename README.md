@@ -1,4 +1,4 @@
-# TicketPilot
+# Support360 AI
 
 
 A multi-tenant after-sales support agent for order queries, policy retrieval and human-approved refunds. TicketPilot combines a React operations console, a LangGraph workflow and PostgreSQL-backed business controls.
