@@ -7,7 +7,7 @@ import { EmptyPanel, ErrorPanel, LoadingPanel, SectionHeading, StatusPill } from
 import { api, compactId, formatTime } from "~/lib/api";
 import { useConsole } from "./shell";
 
-export function meta() { return [{ title: "Ticket Workspace · TicketPilot" }]; }
+export function meta() { return [{ title: "Ticket Workspace · Support360 AI" }]; }
 
 export default function Tickets() {
   const { mode } = useConsole();

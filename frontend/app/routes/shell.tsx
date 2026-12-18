@@ -45,7 +45,7 @@ export default function Shell() {
         <aside className={menuOpen ? "sidebar sidebar-open" : "sidebar"}>
           <div className="brand-lockup">
             <div className="brand-mark"><Radar size={24} /></div>
-            <div><strong>TicketPilot</strong><span>AI OPS CONTROL</span></div>
+            <div><strong>Support360 AI</strong><span>AI OPS CONTROL</span></div>
           </div>
           <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button>
           <nav className="primary-nav" aria-label="Primary navigation">

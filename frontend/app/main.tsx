@@ -19,16 +19,16 @@ const queryClient = new QueryClient({
 });
 
 const titles: Record<string, string> = {
-  "/": "Operations Overview · TicketPilot",
-  "/tickets": "Ticket Workspace · TicketPilot",
-  "/approvals": "Approval Center · TicketPilot",
-  "/demo": "Demo · TicketPilot",
+  "/": "Overview · Support360 AI",
+  "/tickets": "Ticket Workspace · Support360 AI",
+  "/approvals": "Approval Center · Support360 AI",
+  "/demo": "Demo · Support360 AI",
 };
 
 function DocumentTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = titles[pathname] ?? (pathname.startsWith("/tickets/") ? "Ticket Details · TicketPilot" : "TicketPilot");
+    document.title = titles[pathname] ?? (pathname.startsWith("/tickets/") ? "Ticket Details · Support360 AI" : "Support360 AI");
   }, [pathname]);
   return null;
 }
@@ -37,7 +37,7 @@ function App() {
   return (
     <BrowserRouter>
       <DocumentTitle />
-      <Suspense fallback={<div className="boot-screen"><div className="boot-mark" /><strong>TicketPilot</strong><span>Loading business view</span></div>}>
+      <Suspense fallback={<div className="boot-screen"><div className="boot-mark" /><strong>Support360 AI</strong><span>Loading business view</span></div>}>
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<Overview />} />

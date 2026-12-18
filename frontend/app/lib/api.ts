@@ -187,9 +187,9 @@ export const api = {
 };
 
 export const compactId = (value: string) => `${value.slice(0, 7)}…${value.slice(-5)}`;
-export const formatNumber = (value: number) => new Intl.NumberFormat("zh-CN").format(value);
+export const formatNumber = (value: number) => new Intl.NumberFormat("en-US").format(value);
 export const formatTime = (value: string) =>
-  new Intl.DateTimeFormat("zh-CN", {
+  new Intl.DateTimeFormat("en-US", {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",

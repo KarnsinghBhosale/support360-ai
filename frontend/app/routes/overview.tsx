@@ -8,7 +8,7 @@ import { api, formatNumber } from "~/lib/api";
 import { useConsole } from "./shell";
 
 export function meta() {
-  return [{ title: "Operations Overview · TicketPilot" }];
+  return [{ title: "Overview · Support360 AI" }];
 }
 
 export default function Overview() {

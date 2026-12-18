@@ -6,7 +6,7 @@ import { EmptyPanel, ErrorPanel, LoadingPanel, SectionHeading, StatusPill } from
 import { api, compactId, formatTime, type Approval } from "~/lib/api";
 import { useConsole } from "./shell";
 
-export function meta() { return [{ title: "Approval Center · TicketPilot" }]; }
+export function meta() { return [{ title: "Approval Center · Support360 AI" }]; }
 
 export default function Approvals() {
   const { mode, setMode } = useConsole();

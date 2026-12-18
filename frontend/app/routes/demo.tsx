@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 import { api, compactId } from "~/lib/api";
 
-export function meta() { return [{ title: "Demo · TicketPilot" }]; }
+export function meta() { return [{ title: "Demo · Support360 AI" }]; }
 
 const steps = [
   { icon: Database, label: "Read facts", text: "Orders are read from the database; policies are retrieved through RAG and supplied as answer context." },

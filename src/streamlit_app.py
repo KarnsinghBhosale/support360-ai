@@ -27,7 +27,7 @@ from voice import VoiceManager
 
 APP_TITLE = "Agent Service Toolkit"
 APP_ICON = "🧰"
-TICKETPILOT_TITLE = "TicketPilot After-Sales Workbench"
+TICKETPILOT_TITLE = "Support360 AI After-Sales Workbench"
 TICKETPILOT_ICON = "🎫"
 USER_ID_COOKIE = "user_id"
 
@@ -270,7 +270,7 @@ async def main() -> None:
             share_chat_dialog()
 
         show_ticketpilot_console = st.toggle(
-            "TicketPilot business console",
+            "Support360 AI business console",
             value=False,
             key="show_ticketpilot_console",
         )

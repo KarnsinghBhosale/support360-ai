@@ -8,7 +8,7 @@ import { PolicyRag } from "~/components/policy-rag";
 import { api, compactId, formatTime, type RunEvent } from "~/lib/api";
 import { useConsole } from "./shell";
 
-export function meta() { return [{ title: "Ticket Details · TicketPilot" }]; }
+export function meta() { return [{ title: "Ticket Details · Support360 AI" }]; }
 
 const runwayStages = [
   { key: "request", label: "Request", match: (event: RunEvent) => event.event_type.includes("TICKET") || event.event_type.includes("MESSAGE") },
@@ -56,7 +56,7 @@ export default function TicketDetailPage() {
         <section className="panel conversation-panel">
           <div className="panel-title"><div><span className="eyebrow">CONVERSATION</span><h2>Customer and Agent</h2></div><span>{ticket.messages.length} messages</span></div>
           <div className="messages">
-            {ticket.messages.map((message) => <article className={`message message-${message.role.toLowerCase()}`} key={message.id}><div className="message-avatar">{message.role === "AGENT" ? <Bot /> : <UserRound />}</div><div><header><strong>{message.role === "AGENT" ? "TicketPilot Agent" : "Customer"}</strong><time>{formatTime(message.created_at)}</time></header><p>{message.content}</p>{message.citations.length ? <div className="citations">{message.citations.map((citation) => <details key={citation.chunk_id ?? citation.source_id}><summary><Database size={13} />{citation.title} · {citation.policy_version ?? "v1"}</summary><p>{citation.excerpt}</p><small>{citation.chunk_id ?? citation.source_id}{citation.effective_at ? ` · Effective ${formatTime(citation.effective_at)}` : ""}</small></details>)}</div> : null}</div></article>)}
+            {ticket.messages.map((message) => <article className={`message message-${message.role.toLowerCase()}`} key={message.id}><div className="message-avatar">{message.role === "AGENT" ? <Bot /> : <UserRound />}</div><div><header><strong>{message.role === "AGENT" ? "Support360 AI Agent" : "Customer"}</strong><time>{formatTime(message.created_at)}</time></header><p>{message.content}</p>{message.citations.length ? <div className="citations">{message.citations.map((citation) => <details key={citation.chunk_id ?? citation.source_id}><summary><Database size={13} />{citation.title} · {citation.policy_version ?? "v1"}</summary><p>{citation.excerpt}</p><small>{citation.chunk_id ?? citation.source_id}{citation.effective_at ? ` · Effective ${formatTime(citation.effective_at)}` : ""}</small></details>)}</div> : null}</div></article>)}
           </div>
           {mode === "customer" ? <MessageComposer ticketId={ticket.id} /> : null}
         </section>

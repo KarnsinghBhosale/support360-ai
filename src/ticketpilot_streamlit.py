@@ -502,7 +502,7 @@ def _render_backend_info(client: TicketPilotClient, base_url: str) -> None:
 
 def _render_sidebar(client: TicketPilotClient, base_url: str) -> dict[str, Any] | None:
     with st.sidebar:
-        st.markdown("### 🎫 TicketPilot Workbench")
+        st.markdown("### 🎫 Support360 AI Workbench")
         st.caption("Demo environment · synthetic data · mock refunds · identity switching is local demo access, not production authentication.")
 
         st.markdown("**Demo identity**")
@@ -1061,7 +1061,7 @@ def _render_create_form(
             else:
                 key = f"ui-create-{uuid4()}"
                 try:
-                    with st.spinner("Creating the ticket and running the TicketPilot graph..."):
+                    with st.spinner("Creating the ticket and running the Support360 AI workflow..."):
                         result = client.create_ticket(
                             identity["token"],
                             subject=subject,
@@ -1106,7 +1106,7 @@ def render_ticketpilot_console(base_url: str) -> None:
     client = TicketPilotClient(base_url)
     identity = _render_sidebar(client, base_url)
 
-    st.subheader("🎫 TicketPilot After-Sales Workbench")
+    st.subheader("🎫 Support360 AI After-Sales Workbench")
     st.caption(
         "The model interprets language; deterministic code, database rules, and human approval "
         "control permissions, state, and side effects. Ticket facts and audit events come from PostgreSQL; "
