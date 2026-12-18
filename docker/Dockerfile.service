@@ -1,0 +1,24 @@
+FROM python:3.13.14-slim
+
+WORKDIR /app
+
+ENV UV_PROJECT_ENVIRONMENT="/usr/local/"
+ENV UV_COMPILE_BYTECODE=1
+
+COPY pyproject.toml .
+COPY uv.lock .
+RUN pip install --no-cache-dir uv==0.11.32
+RUN uv sync --frozen --no-install-project --no-dev --extra retrieval
+
+COPY src/agents/ ./agents/
+COPY src/core/ ./core/
+COPY src/memory/ ./memory/
+COPY src/schema/ ./schema/
+COPY src/service/ ./service/
+COPY src/ticketpilot/ ./ticketpilot/
+COPY data/ticketpilot/ ./data/ticketpilot/
+COPY migrations/ ./migrations/
+COPY src/run_service.py .
+COPY src/seed_ticketpilot_data.py .
+
+CMD ["python", "run_service.py"]
